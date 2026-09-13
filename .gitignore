@@ -1,0 +1,10 @@
+# Catalog-only release: ignore everything unless it is explicitly allowed.
+*
+!.gitignore
+!README.md
+!LICENSE
+!CITATION.cff
+!catalog/
+!catalog/README.md
+!catalog/Abell2744_catalog.csv
+!catalog/SHA256SUMS

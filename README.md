@@ -1,0 +1,47 @@
+# Chandra Lensing-cluster Ultradeep Extragalactic Survey (CLUES)
+
+The Chandra Lensing-cluster Ultradeep Extragalactic Survey (CLUES) is an
+ultradeep X-ray survey of the Abell 2744 field. The survey combines 101
+archival Chandra ACIS-I observations with a total exposure of approximately
+2 Ms. The first CLUES paper presents the survey data reduction, point-source
+detection, X-ray photometry, and basic spectral properties.
+
+## Current release
+
+At present, this repository provides only the main Abell 2744 X-ray
+point-source catalog:
+
+- [`catalog/Abell2744_catalog.csv`](catalog/Abell2744_catalog.csv): 327 sources
+  and 37 columns. A source is included when it satisfies
+  $\Delta C \geq 25$ in at least one of the full (0.5--7 keV), soft
+  (0.5--2 keV), or hard (2--7 keV) bands.
+
+The catalog columns and uncertainty conventions are described in
+[`catalog/README.md`](catalog/README.md). File integrity can be checked using
+[`catalog/SHA256SUMS`](catalog/SHA256SUMS).
+
+We expect to release the other CLUES data products after the accompanying
+paper is accepted.
+
+## Citation
+
+The paper describing the survey and catalog will be posted on arXiv shortly.
+The citation and BibTeX entry will be added here after the arXiv posting.
+
+> Wang, S., Zou, F., et al. 2026, *Chandra Lensing-cluster Ultradeep
+> Extragalactic Survey (CLUES) I: A 2 Ms Point-Source Catalog of the Abell 2744
+> Field*, arXiv: to be added
+
+## Contact
+
+If you need additional data, have questions about the catalog, or are
+interested in collaboration, please contact:
+
+- Shouyi Wang: [sywang0302@gmail.com](mailto:sywang0302@gmail.com)
+- Fan Zou: [fanzou01@gmail.com](mailto:fanzou01@gmail.com)
+
+## License
+
+The catalog is made available under the
+[Creative Commons Attribution 4.0 International License](LICENSE).
+
