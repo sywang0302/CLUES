@@ -25,12 +25,11 @@ paper is accepted.
 
 ## Citation
 
-The paper describing the survey and catalog will be posted on arXiv shortly.
-The citation and BibTeX entry will be added here after the arXiv posting.
+The survey and catalog are described in the following paper:
 
 > Wang, S., Zou, F., et al. 2026, *Chandra Lensing-cluster Ultradeep
 > Extragalactic Survey (CLUES) I: A 2 Ms Point-Source Catalog of the Abell 2744
-> Field*, arXiv: to be added
+> Field*, [arXiv:2609.17673](https://arxiv.org/abs/2609.17673)
 
 ## Contact
 
@@ -44,4 +43,3 @@ interested in collaboration, please contact:
 
 The catalog is made available under the
 [Creative Commons Attribution 4.0 International License](LICENSE).
-
