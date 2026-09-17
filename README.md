@@ -31,6 +31,8 @@ The survey and catalog are described in the following paper:
 > Extragalactic Survey (CLUES) I: A 2 Ms Point-Source Catalog of the Abell 2744
 > Field*, [arXiv:2609.17673](https://arxiv.org/abs/2609.17673)
 
+The paper is currently under review, and the arXiv version may be updated.
+
 ## Contact
 
 If you need additional data, have questions about the catalog, or are
