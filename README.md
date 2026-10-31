@@ -6,6 +6,8 @@ archival Chandra ACIS-I observations with a total exposure of approximately
 2 Ms. The first CLUES paper presents the survey data reduction, point-source
 detection, X-ray photometry, and basic spectral properties.
 
+Enter sky coordinates in our [online photometry tool](https://sywang0302.github.io/a2744-photometry/) to obtain X-ray fluxes or 90% upper limits in the full, soft, and hard bands.
+
 ## Current release
 
 At present, this repository provides only the main Abell 2744 X-ray
