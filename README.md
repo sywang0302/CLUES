@@ -10,8 +10,7 @@ Enter sky coordinates in our [online photometry tool](https://sywang0302.github.
 
 ## Current release
 
-At present, this repository provides only the main Abell 2744 X-ray
-point-source catalog:
+The main Abell 2744 X-ray point-source catalog is available below.
 
 - [`catalog/Abell2744_catalog.csv`](catalog/Abell2744_catalog.csv): 327 sources
   and 37 columns. A source is included when it satisfies
@@ -22,7 +21,9 @@ The catalog columns and uncertainty conventions are described in
 [`catalog/README.md`](catalog/README.md). File integrity can be checked using
 [`catalog/SHA256SUMS`](catalog/SHA256SUMS).
 
-We expect to release the other CLUES data products after the accompanying
+To run the photometry locally, download the [notebook and matching science data](https://sywang0302.github.io/a2744-photometry/offline/).
+
+We expect to release additional CLUES data products after the accompanying
 paper is accepted.
 
 ## Citation
