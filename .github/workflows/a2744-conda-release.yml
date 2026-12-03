@@ -1,0 +1,59 @@
+name: Verify and publish the A2744 Conda notebook
+on:
+  push:
+    branches: ['release/a2744-conda-1.1.0']
+permissions:
+  contents: read
+jobs:
+  notebook:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download the released data and extract the candidate
+        shell: bash
+        run: |
+          set -eu
+          curl --fail --location --retry 3 --silent --show-error -o old.zip https://github.com/sywang0302/CLUES/releases/download/a2744-offline-v1.0.3/a2744-photometry.zip
+          python qa-conda/assemble.py old.zip qa-conda/parts.zip a2744-photometry.zip
+          python -m zipfile -e a2744-photometry.zip "桌面 Conda"
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167
+        with:
+          miniforge-version: 26.9.4-2
+          activate-environment: ""
+      - name: Create the environment and run the example
+        shell: bash -el {0}
+        run: |
+          set -eu
+          cd '桌面 Conda/a2744-photometry'
+          conda env create -f environment.yml
+          conda activate cluesphoto
+          jupyter lab --version
+          python -m pip check
+          python ../../qa-conda/check_notebook.py
+  publish:
+    needs: notebook
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the verified ZIP
+        run: |
+          curl --fail --location --retry 3 --silent --show-error -o old.zip https://github.com/sywang0302/CLUES/releases/download/a2744-offline-v1.0.3/a2744-photometry.zip
+          python qa-conda/assemble.py old.zip qa-conda/parts.zip a2744-photometry.zip
+          echo '9b43b1511290d6ec3fb256b7b7dfe79e8fc875a4fea1dce782f64547f901977c  a2744-photometry.zip' | sha256sum --check
+      - name: Publish the complete offline ZIP to CLUES
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create a2744-offline-v1.1.0 a2744-photometry.zip --repo sywang0302/CLUES --target af90dab08629733e810d5cb6beedc4d131d0c3ba --title "A2744 offline photometry with Conda" --notes-file qa-conda/release-notes.md --latest=false
