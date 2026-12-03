@@ -32,7 +32,7 @@ jobs:
         run: |
           set -eu
           cd '桌面 Conda/a2744-photometry'
-          conda env create -f environment.yml
+          conda env create -f environment.yml --quiet
           conda activate cluesphoto
           jupyter lab --version
           python -m pip check
@@ -51,7 +51,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --silent --show-error -o old.zip https://github.com/sywang0302/CLUES/releases/download/a2744-offline-v1.0.3/a2744-photometry.zip
           python qa-conda/assemble.py old.zip qa-conda/parts.zip a2744-photometry.zip
-          echo '9b43b1511290d6ec3fb256b7b7dfe79e8fc875a4fea1dce782f64547f901977c  a2744-photometry.zip' | sha256sum --check
+          echo '361985aa3be016dd4b0ecf6e0e52db87cd8bbaf595bece96f143d97048ce0a8f  a2744-photometry.zip' | sha256sum --check
       - name: Publish the complete offline ZIP to CLUES
         env:
           GH_TOKEN: ${{ github.token }}
