@@ -21,7 +21,7 @@ The catalog columns and uncertainty conventions are described in
 [`catalog/README.md`](catalog/README.md). File integrity can be checked using
 [`catalog/SHA256SUMS`](catalog/SHA256SUMS).
 
-For local use, [download the complete offline kit](https://sywang0302.github.io/a2744-photometry/offline/), extract it, and run `python start.py` with Python 3.12.
+For local use, [download the offline launcher](https://sywang0302.github.io/a2744-photometry/offline/) for Windows, macOS or Linux. It sets up Python and reuses your data or downloads them on first use.
 
 We expect to release additional CLUES data products after the accompanying
 paper is accepted.
